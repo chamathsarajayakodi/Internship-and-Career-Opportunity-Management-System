@@ -1,35 +1,70 @@
-/* General styles */
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-}
+/* ============================= */
+/* Authentication Pages          */
+/* ============================= */
 
-/* Main content */
-
-main {
+.auth-section {
     min-height: 75vh;
-    padding: 30px 0;
+    background-color: #f8f9fa;
 }
 
-/* Footer */
-
-footer {
-    padding: 20px;
-    text-align: center;
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    border: none;
+    border-radius: 12px;
 }
 
-/* Custom button */
+.auth-card .form-control,
+.auth-card .form-select {
+    padding: 11px;
+    border-radius: 7px;
+}
 
-.btn-custom {
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.auth-card .btn-custom {
+    color: #0d6efd;
+    background-color: white;
+    border: 1px solid #0d6efd;
+    padding: 11px;
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+.auth-card .btn-custom:hover {
     background-color: #0d6efd;
     color: white;
-    border: none;
 }
 
-.btn-custom:hover {
-    background-color: #0b5ed7;
-    color: white;
+.auth-card h2 {
+    color: #212529;
+}
+
+.auth-card a {
+    color: #0d6efd;
+}
+
+.auth-card a:hover {
+    color: #0b5ed7;
+}
+
+/* Registration page spacing */
+
+#registerForm .form-label {
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+    .auth-section {
+        padding: 25px 15px !important;
+    }
+
+    .auth-card {
+        padding: 20px !important;
+    }
 }
