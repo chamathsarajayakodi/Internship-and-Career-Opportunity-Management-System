@@ -1,0 +1,35 @@
+/* General styles */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Main content */
+
+main {
+    min-height: 75vh;
+    padding: 30px 0;
+}
+
+/* Footer */
+
+footer {
+    padding: 20px;
+    text-align: center;
+}
+
+/* Custom button */
+
+.btn-custom {
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+}
+
+.btn-custom:hover {
+    background-color: #0b5ed7;
+    color: white;
+}
