@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Company Dashboard | Internova</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Shared Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+        <a class="navbar-brand fw-bold" href="index.html">Internova</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="company-dashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="company-profile.html">Company Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="manage-internships.html">Manage Internships</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="company-applicants.html">Applicants</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="page-section py-5">
+        <div class="container">
+
+            <!-- Company Header Card -->
+            <div class="card details-card shadow-sm p-4 mb-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="company-monogram company-monogram-lg" id="companyMonogram">WS</div>
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <h2 class="fw-bold mb-0" id="companyName">WSO2</h2>
+                                <span id="approvalStatusBadge"
+                                      class="badge rounded-pill status-badge-approved px-3 py-2">
+                                    Approved
+                                </span>
+                            </div>
+                            <p class="text-muted mb-0" id="companyMeta">
+                                Open Source &amp; Middleware &bull; Colombo
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="company-profile.html" class="btn btn-outline-primary px-3">
+                            Edit Profile
+                        </a>
+                        <a href="manage-internships.html" id="quickPostBtn" class="btn btn-primary px-3">
+                            + Post New Internship
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pending Approval Alert Placeholder (Shown dynamically when approval_status = 'pending') -->
+            <div id="pendingApprovalAlert" class="alert alert-warning d-none mb-4" role="alert">
+                <strong>Account Pending Approval:</strong>
+                Your company profile is currently under admin review. Posting new internships will
+                be enabled once approved.
+            </div>
+
+            <!-- KPI Summary Cards -->
+            <div class="row g-3 mb-4">
+
+                <div class="col-6 col-lg-3">
+                    <div class="card dashboard-stat-card shadow-sm p-4 h-100">
+                        <div class="stat-label mb-1">Active Vacancies</div>
+                        <div class="stat-value text-success" id="statActiveVacancies">3</div>
+                        <small class="text-muted mt-1">Open to applicants</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card dashboard-stat-card shadow-sm p-4 h-100">
+                        <div class="stat-label mb-1">Total Posted</div>
+                        <div class="stat-value text-primary" id="statTotalVacancies">4</div>
+                        <small class="text-muted mt-1">All time listings</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card dashboard-stat-card shadow-sm p-4 h-100">
+                        <div class="stat-label mb-1">Total Applicants</div>
+                        <div class="stat-value" id="statTotalApplicants">18</div>
+                        <small class="text-muted mt-1">Placeholder (Member 03)</small>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <div class="card dashboard-stat-card shadow-sm p-4 h-100">
+                        <div class="stat-label mb-1">Closing Soon</div>
+                        <div class="stat-value text-warning" id="statClosingSoon">1</div>
+                        <small class="text-muted mt-1">Within next 30 days</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Recent Posted Internships Table -->
+            <div class="card details-card shadow-sm p-4">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+                    <div>
+                        <h5 class="fw-bold mb-0">Recent Posted Internships</h5>
+                        <small class="text-muted">Sample records — live data will connect in a later phase</small>
+                    </div>
+                    <a href="manage-internships.html" class="btn btn-outline-primary btn-sm align-self-start align-self-sm-center">
+                        Manage All
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle dashboard-table mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Deadline</th>
+                                <th>Status</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentInternshipsBody">
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">Software Engineering Intern</div>
+                                    <small class="text-muted">Colombo &bull; Hybrid</small>
+                                </td>
+                                <td>Software Engineering</td>
+                                <td><span class="badge bg-primary-subtle text-primary">Internship</span></td>
+                                <td>Jan 25, 2027</td>
+                                <td><span class="badge rounded-pill status-badge-active">Active</span></td>
+                                <td class="text-end text-nowrap">
+                                    <a href="internship-details.html" class="btn btn-outline-secondary btn-sm">View</a>
+                                    <a href="manage-internships.html" class="btn btn-outline-primary btn-sm">Edit</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">Cloud &amp; DevOps Intern</div>
+                                    <small class="text-muted">Remote</small>
+                                </td>
+                                <td>Cloud &amp; DevOps</td>
+                                <td><span class="badge bg-primary-subtle text-primary">Internship</span></td>
+                                <td>Feb 01, 2027</td>
+                                <td><span class="badge rounded-pill status-badge-active">Active</span></td>
+                                <td class="text-end text-nowrap">
+                                    <a href="internship-details.html" class="btn btn-outline-secondary btn-sm">View</a>
+                                    <a href="manage-internships.html" class="btn btn-outline-primary btn-sm">Edit</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">Associate Software Engineer</div>
+                                    <small class="text-muted">Colombo &bull; Hybrid</small>
+                                </td>
+                                <td>Software Engineering</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis">Full-Time</span></td>
+                                <td>Feb 15, 2027</td>
+                                <td><span class="badge rounded-pill status-badge-active">Active</span></td>
+                                <td class="text-end text-nowrap">
+                                    <a href="internship-details.html" class="btn btn-outline-secondary btn-sm">View</a>
+                                    <a href="manage-internships.html" class="btn btn-outline-primary btn-sm">Edit</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="fw-semibold">Technical Writer Intern</div>
+                                    <small class="text-muted">Colombo &bull; On-site</small>
+                                </td>
+                                <td>Documentation</td>
+                                <td><span class="badge bg-primary-subtle text-primary">Internship</span></td>
+                                <td>Dec 10, 2026</td>
+                                <td><span class="badge rounded-pill status-badge-closed">Closed</span></td>
+                                <td class="text-end text-nowrap">
+                                    <a href="internship-details.html" class="btn btn-outline-secondary btn-sm">View</a>
+                                    <a href="manage-internships.html" class="btn btn-outline-primary btn-sm">Edit</a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="text-center py-3 bg-dark text-white">
+        <p class="mb-0">
+            &copy; <span class="current-year"></span> Internova.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
+
+</body>
+</html>

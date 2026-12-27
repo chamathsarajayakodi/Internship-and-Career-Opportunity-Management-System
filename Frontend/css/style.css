@@ -246,3 +246,58 @@
         padding: 1.25rem !important;
     }
 }
+
+/* ============================= */
+/* Company Dashboard Page        */
+/* ============================= */
+
+.dashboard-stat-card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-value {
+    font-size: 1.85rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #212529;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    font-weight: 500;
+}
+
+.status-badge-approved,
+.status-badge-active {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.status-badge-pending {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.status-badge-rejected,
+.status-badge-closed {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.dashboard-table thead th {
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-table tbody td {
+    vertical-align: middle;
+}
