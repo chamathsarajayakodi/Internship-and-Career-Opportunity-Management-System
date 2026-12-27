@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Internships | Internova</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Shared Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+        <a class="navbar-brand fw-bold" href="index.html">Internova</a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent"
+                aria-controls="navbarContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="internships.html">Internships</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Section -->
+    <main class="page-section py-5">
+        <div class="container">
+
+            <!-- Page Header -->
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">Explore Internships &amp; Opportunities</h2>
+                    <p class="text-muted mb-0">
+                        Discover roles from leading Sri Lankan tech companies matched to your skills.
+                    </p>
+                </div>
+                <span class="badge bg-primary-subtle text-primary fs-6 fw-medium px-3 py-2 align-self-start align-self-md-center">
+                    Smart Skill Match
+                </span>
+            </div>
+
+            <!-- Feedback Alert Placeholder -->
+            <div id="listingAlert" class="alert d-none" role="alert"></div>
+
+            <!-- Search & Filter Bar -->
+            <div class="filter-card card shadow-sm p-4 mb-4">
+                <form id="internshipFilterForm">
+                    <div class="row g-3">
+
+                        <div class="col-12 col-lg-5">
+                            <label for="searchInput" class="form-label fw-medium">Search</label>
+                            <input type="search" class="form-control" id="searchInput" name="search"
+                                   placeholder="Search by title, company, or skill (e.g. Node.js, WSO2)">
+                        </div>
+
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <label for="categoryFilter" class="form-label fw-medium">Category</label>
+                            <select class="form-select" id="categoryFilter" name="category">
+                                <option value="">All Categories</option>
+                                <option value="Software Engineering">Software Engineering</option>
+                                <option value="QA Engineering">QA Engineering</option>
+                                <option value="Data Science & AI">Data Science &amp; AI</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+                                <option value="Mobile Development">Mobile Development</option>
+                                <option value="Business Analysis">Business Analysis</option>
+                                <option value="Cybersecurity">Cybersecurity</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <label for="typeFilter" class="form-label fw-medium">Type</label>
+                            <select class="form-select" id="typeFilter" name="type">
+                                <option value="">All Types</option>
+                                <option value="Internship">Internship</option>
+                                <option value="Full-Time">Full-Time</option>
+                                <option value="Part-Time">Part-Time</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-md-4 col-lg-2">
+                            <label for="workModeFilter" class="form-label fw-medium">Work Mode</label>
+                            <select class="form-select" id="workModeFilter" name="work_mode">
+                                <option value="">All Modes</option>
+                                <option value="On-site">On-site</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <label for="locationFilter" class="form-label fw-medium">Location</label>
+                            <select class="form-select" id="locationFilter" name="location">
+                                <option value="">All Locations</option>
+                                <option value="Colombo">Colombo</option>
+                                <option value="Malabe">Malabe</option>
+                                <option value="Kandy">Kandy</option>
+                                <option value="Jaffna">Jaffna</option>
+                                <option value="Remote">Remote</option>
+                            </select>
+                        </div>
+
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <label for="sortSelect" class="form-label fw-medium">Sort By</label>
+                            <select class="form-select" id="sortSelect" name="sort">
+                                <option value="newest">Newest First</option>
+                                <option value="deadline">Closing Soon</option>
+                                <option value="match">Highest Skill Match</option>
+                            </select>
+                        </div>
+
+                        <div class="col-12 col-md-4 col-lg-6 d-flex align-items-end justify-content-md-end gap-2">
+                            <button type="reset" id="clearFiltersBtn" class="btn btn-outline-secondary px-4">
+                                Clear Filters
+                            </button>
+                            <button type="submit" class="btn btn-primary px-4">
+                                Apply Filters
+                            </button>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results Toolbar -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <p id="resultsCount" class="text-muted mb-0 fw-medium">
+                    Showing sample internship listings
+                </p>
+                <small class="text-muted d-none d-sm-inline">
+                    Live search, filters, and skill matching will connect in a later phase
+                </small>
+            </div>
+
+            <!-- Internship Cards Grid (Static Layout Placeholders) -->
+            <div id="internshipsGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                <!-- Card 1 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">WS</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Software Engineering Intern</h5>
+                                        <div class="text-muted small">WSO2 &bull; Colombo</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-medium">67% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">Software Engineering</span>
+                                <span class="badge bg-primary-subtle text-primary">Internship</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Hybrid</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">Java</span>
+                                <span class="skill-badge">JavaScript</span>
+                                <span class="skill-badge">Node.js</span>
+                                <span class="skill-badge">MySQL</span>
+                                <span class="badge bg-light text-muted border">+2 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">LKR 50,000 / month</span>
+                                <span>Deadline: Jan 25, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">SL</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Full-Stack Web Developer Intern</h5>
+                                        <div class="text-muted small">Sysco LABS &bull; Colombo</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-high">85% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">Software Engineering</span>
+                                <span class="badge bg-primary-subtle text-primary">Internship</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Hybrid</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">HTML</span>
+                                <span class="skill-badge">CSS</span>
+                                <span class="skill-badge">JavaScript</span>
+                                <span class="skill-badge">Express</span>
+                                <span class="badge bg-light text-muted border">+4 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">LKR 45,000 / month</span>
+                                <span>Deadline: Jan 18, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">VT</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Quality Assurance Intern</h5>
+                                        <div class="text-muted small">Virtusa &bull; Colombo</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-low">33% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">QA Engineering</span>
+                                <span class="badge bg-primary-subtle text-primary">Internship</span>
+                                <span class="badge bg-secondary-subtle text-secondary">On-site</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">Postman</span>
+                                <span class="skill-badge">API Testing</span>
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">Git</span>
+                                <span class="badge bg-light text-muted border">+2 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">LKR 35,000 / month</span>
+                                <span>Deadline: Jan 30, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">DA</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Junior Data Analyst Intern</h5>
+                                        <div class="text-muted small">Dialog Axiata &bull; Colombo</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-low">17% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">Data Science &amp; AI</span>
+                                <span class="badge bg-primary-subtle text-primary">Internship</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Hybrid</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">Python</span>
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">MySQL</span>
+                                <span class="skill-badge">Excel</span>
+                                <span class="badge bg-light text-muted border">+2 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">LKR 40,000 / month</span>
+                                <span>Deadline: Feb 05, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">IF</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">Associate Software Engineer</h5>
+                                        <div class="text-muted small">IFS &bull; Colombo</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-medium">50% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">Software Engineering</span>
+                                <span class="badge bg-primary-subtle text-primary">Full-Time</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Hybrid</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">Java</span>
+                                <span class="skill-badge">SQL</span>
+                                <span class="skill-badge">REST APIs</span>
+                                <span class="skill-badge">Docker</span>
+                                <span class="badge bg-light text-muted border">+2 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">Competitive Salary</span>
+                                <span>Deadline: Feb 15, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="col">
+                    <div class="card internship-card shadow-sm h-100">
+                        <div class="card-body d-flex flex-column p-4">
+                            <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <div class="company-monogram">SL</div>
+                                    <div>
+                                        <h5 class="card-title fw-bold mb-1">UI/UX Design Intern</h5>
+                                        <div class="text-muted small">Sysco LABS &bull; Remote</div>
+                                    </div>
+                                </div>
+                                <span class="badge match-badge match-medium">50% Match</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge bg-light text-dark border">UI/UX Design</span>
+                                <span class="badge bg-primary-subtle text-primary">Internship</span>
+                                <span class="badge bg-secondary-subtle text-secondary">Remote</span>
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mb-3">
+                                <span class="skill-badge">Figma</span>
+                                <span class="skill-badge">Wireframing</span>
+                                <span class="skill-badge">HTML</span>
+                                <span class="skill-badge">CSS</span>
+                                <span class="badge bg-light text-muted border">+2 more</span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center small text-muted mt-auto pt-2 mb-3 border-top">
+                                <span class="fw-medium text-dark">LKR 40,000 / month</span>
+                                <span>Deadline: Jan 22, 2027</span>
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a href="internship-details.html" class="btn btn-primary btn-sm flex-grow-1">
+                                    View Details
+                                </a>
+                                <button type="button" class="btn btn-sm btn-outline-primary bookmark-btn">
+                                    Save
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Empty State Placeholder (Hidden until dynamic filtering is connected) -->
+            <div id="emptyState" class="card details-card shadow-sm p-5 text-center d-none mt-2">
+                <h4 class="fw-bold mb-2">No matching internships found</h4>
+                <p class="text-muted mb-4">
+                    Try clearing one or more filters or searching with a different keyword or skill.
+                </p>
+                <div>
+                    <button type="button" id="emptyStateResetBtn" class="btn btn-primary px-4">
+                        Reset All Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pagination Placeholder -->
+            <nav id="paginationContainer" class="mt-5" aria-label="Internship listing pages">
+                <ul class="pagination justify-content-center mb-0">
+                    <li class="page-item disabled">
+                        <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                    </li>
+                    <li class="page-item active" aria-current="page">
+                        <a class="page-link" href="#">1</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">2</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">Next</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="text-center py-3 bg-dark text-white">
+        <p class="mb-0">
+            &copy; <span class="current-year"></span> Internova.
+            All Rights Reserved.
+        </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
+
+</body>
+</html>
