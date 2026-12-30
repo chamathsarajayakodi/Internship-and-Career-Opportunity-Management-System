@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternConnect | Company Applicants</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">InternConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#companyNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="companyNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="company-dashboard.html">Dashboard</a>
+                    <a class="nav-link" href="company-profile.html">Company Profile</a>
+                    <a class="nav-link" href="manage-internships.html">Manage Internships</a>
+                    <a class="nav-link active" href="company-applicants.html">Applicants</a>
+                    <a class="nav-link" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-5 flex-grow-1">
+
+        <div class="mb-4">
+            <h2 class="mb-1">Received Applications</h2>
+            <p class="text-muted mb-0">Review student profiles, inspect CVs, and update application statuses.</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-5">
+                        <input type="text" id="searchApplicant" class="form-control"
+                            placeholder="Search by student name or skills...">
+                    </div>
+                    <div class="col-md-4">
+                        <select id="filterInternship" class="form-select">
+                            <option value="all">All Internships</option>
+                            <option value="1">Software Engineering Intern</option>
+                            <option value="2">Frontend Developer Intern</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="filterStatus" class="form-select">
+                            <option value="all">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Shortlisted">Shortlisted</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Applicants Table -->
+        <div class="card shadow border-0">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Internship Role</th>
+                                <th>Skills</th>
+                                <th>Applied Date</th>
+                                <th>Cover Letter &amp; CV</th>
+                                <th>Status</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="companyApplicantsTableBody">
+                            <!-- Sample rows for Sprint 1 UI preview -->
+                            <tr>
+                                <td>101</td>
+                                <td>
+                                    <strong>Kasun Perera</strong><br>
+                                    <small class="text-muted">kasun@sjp.ac.lk</small>
+                                </td>
+                                <td>Software Engineering Intern</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">Node.js</span>
+                                    <span class="badge bg-light text-dark border">MySQL</span>
+                                    <span class="badge bg-light text-dark border">JavaScript</span>
+                                </td>
+                                <td>2026-12-27</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-dark me-1" data-bs-toggle="modal"
+                                        data-bs-target="#viewApplicationModal">Details</button>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View CV</a>
+                                </td>
+                                <td><span class="badge bg-warning text-dark">Pending</span></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <select class="form-select form-select-sm">
+                                            <option selected>Pending</option>
+                                            <option>Shortlisted</option>
+                                            <option>Accepted</option>
+                                            <option>Rejected</option>
+                                        </select>
+                                        <button class="btn btn-sm btn-primary">Save</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>102</td>
+                                <td>
+                                    <strong>Amali Silva</strong><br>
+                                    <small class="text-muted">amali@sjp.ac.lk</small>
+                                </td>
+                                <td>Frontend Developer Intern</td>
+                                <td>
+                                    <span class="badge bg-light text-dark border">HTML/CSS</span>
+                                    <span class="badge bg-light text-dark border">Bootstrap</span>
+                                </td>
+                                <td>2026-12-26</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-dark me-1" data-bs-toggle="modal"
+                                        data-bs-target="#viewApplicationModal">Details</button>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">View CV</a>
+                                </td>
+                                <td><span class="badge bg-info text-dark">Shortlisted</span></td>
+                                <td>
+                                    <div class="d-flex gap-1">
+                                        <select class="form-select form-select-sm">
+                                            <option>Pending</option>
+                                            <option selected>Shortlisted</option>
+                                            <option>Accepted</option>
+                                            <option>Rejected</option>
+                                        </select>
+                                        <button class="btn btn-sm btn-primary">Save</button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- View Application Details Modal -->
+    <div class="modal fade" id="viewApplicationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title">Applicant Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Student Information</h6>
+                    <p class="mb-2"><strong>Name:</strong> Kasun Perera | <strong>University:</strong> University of Sri Jayewardenepura</p>
+                    <hr>
+                    <h6>Cover Letter</h6>
+                    <p class="text-muted">
+                        I am a Computer Science undergraduate passionate about full-stack web development using Node.js, Express, and MySQL...
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-auto">
+        &copy; <span class="current-year">2026</span> InternConnect. All Rights Reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
+
+</body>
+</html>
