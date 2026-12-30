@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InternConnect | Apply for Internship</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="bg-light d-flex flex-column min-vh-100">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">InternConnect</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#studentNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="studentNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="student-dashboard.html">Dashboard</a>
+                    <a class="nav-link" href="student-profile.html">My Profile</a>
+                    <a class="nav-link active" href="internships.html">Internships</a>
+                    <a class="nav-link" href="my-applications.html">My Applications</a>
+                    <a class="nav-link" href="login.html">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container py-5 flex-grow-1">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <a href="internships.html" class="btn btn-outline-secondary btn-sm mb-3">
+                    &larr; Back to Internships
+                </a>
+
+                <!-- Selected Internship Summary -->
+                <div class="card shadow-sm mb-4 border-0">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div>
+                                <h4 class="mb-1" id="internshipTitle">Software Engineering Intern</h4>
+                                <p class="text-muted mb-0" id="companyName">WSO2 Lanka (Pvt) Ltd &bull; Colombo (Hybrid)</p>
+                            </div>
+                            <span class="badge bg-primary fs-6">Deadline: Jan 30, 2027</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Application Form Card -->
+                <div class="card shadow border-0">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">Internship Application Form</h5>
+                    </div>
+                    <div class="card-body p-4">
+
+                        <div id="applyMessage" class="alert d-none" role="alert"></div>
+
+                        <form id="applicationForm">
+                            <input type="hidden" id="internshipId" name="internship_id" value="1">
+
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label for="applicantName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="applicantName"
+                                        placeholder="Enter your full name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="applicantEmail" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="applicantEmail"
+                                        placeholder="Enter your university email" required>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="portfolioLink" class="form-label">
+                                    GitHub / LinkedIn / Portfolio URL <span class="text-muted">(Optional)</span>
+                                </label>
+                                <input type="url" class="form-control" id="portfolioLink" name="portfolio_link"
+                                    placeholder="https://github.com/yourusername">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="coverLetter" class="form-label">Cover Letter <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="coverLetter" name="cover_letter" rows="5"
+                                    placeholder="Briefly explain why you are a strong fit for this internship..."
+                                    minlength="30" required></textarea>
+                                <small class="text-muted">Minimum 30 characters recommended.</small>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="cvFile" class="form-label">Upload CV (PDF only, max 2 MB)</label>
+                                <input type="file" class="form-control" id="cvFile" name="cv" accept=".pdf">
+                                <small class="text-muted">
+                                    Only <code>.pdf</code> files up to 2 MB are allowed.
+                                </small>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="confirmDetails" required>
+                                <label class="form-check-label" for="confirmDetails">
+                                    I confirm that the above details and profile information are accurate.
+                                </label>
+                            </div>
+
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="internships.html" class="btn btn-outline-secondary">Cancel</a>
+                                <button type="submit" class="btn btn-primary px-4">Submit Application</button>
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center p-3 mt-auto">
+        &copy; <span class="current-year">2026</span> InternConnect. All Rights Reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/common.js"></script>
+
+</body>
+</html>
